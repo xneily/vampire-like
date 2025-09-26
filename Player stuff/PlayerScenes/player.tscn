@@ -1,0 +1,61 @@
+[gd_scene load_steps=11 format=3 uid="uid://ci1ffmaoyygvs"]
+
+[ext_resource type="Script" uid="uid://b0fm2l4tnapii" path="res://Player stuff/PlayerScripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://cuuqg8cfqguby" path="res://Assets/PlayerOutfits/playerHalfArmor.png" id="2_uxkvb"]
+[ext_resource type="Script" uid="uid://7swt6go140gm" path="res://Player stuff/PlayerScripts/input_handler.gd" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://brd7v0clrmff2" path="res://Weapons/WeaponSystem.gd" id="4_weapon"]
+[ext_resource type="Script" uid="uid://bfjlb202gx0im" path="res://Systems/ExperienceSystem.gd" id="5_xp"]
+[ext_resource type="Script" uid="uid://buowc4ihfaqcm" path="res://Weapons/WeaponManager.gd" id="6_weapon_manager"]
+[ext_resource type="Script" uid="uid://dsye2a5f6toq8" path="res://Player/PlayerStats.gd" id="7_player_stats"]
+[ext_resource type="Script" uid="uid://d1mnbqfwcd28u" path="res://Player stuff/PlayerScenes/HurtBox.gd" id="8_hurtbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 57.760345
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uxkvb"]
+radius = 35.128338
+
+[node name="player" type="CharacterBody2D"]
+collision_mask = 2
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(6.280001, 6.280001)
+texture = ExtResource("2_uxkvb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 31)
+scale = Vector2(0.3449983, 0.286)
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("8_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(-1, 15)
+shape = SubResource("CircleShape2D_uxkvb")
+
+[node name="Components" type="Node" parent="."]
+
+[node name="Stats" type="Node" parent="Components"]
+
+[node name="Combat" type="Node" parent="Components"]
+
+[node name="InputHandler" type="Node" parent="Components"]
+script = ExtResource("3_i3pqv")
+
+[node name="WeaponSystem" type="Node" parent="Components"]
+script = ExtResource("4_weapon")
+
+[node name="ExperienceSystem" type="Node" parent="Components"]
+script = ExtResource("5_xp")
+
+[node name="WeaponManager" type="Node" parent="Components"]
+script = ExtResource("6_weapon_manager")
+
+[node name="PlayerStats" type="Node" parent="Components"]
+script = ExtResource("7_player_stats")
+base_speed = 50.0

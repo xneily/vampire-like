@@ -1,0 +1,70 @@
+[gd_scene load_steps=3 format=3 uid="uid://dax8k7m6n5p4q"]
+
+[ext_resource type="Script" uid="uid://drbiwe52ckya7" path="res://UI/GameUI.gd" id="1_game_ui"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ltpa0"]
+
+[node name="GameUI" type="CanvasLayer"]
+script = ExtResource("1_game_ui")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+texture_filter = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 462.0
+offset_top = -1211.0
+offset_right = 642.0
+offset_bottom = -1184.0
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_styles/background = SubResource("StyleBoxEmpty_ltpa0")
+value = 100.0
+
+[node name="LevelLabel" type="Label" parent="."]
+texture_filter = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 465.0
+offset_top = -1234.0
+offset_right = 645.0
+offset_bottom = -1211.0
+grow_vertical = 0
+theme_override_constants/outline_size = 10
+text = "Level: 1"
+
+[node name="XPBar" type="ProgressBar" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 462.0
+offset_top = -1182.0
+offset_right = 642.0
+offset_bottom = -1155.0
+grow_vertical = 0
+theme_override_constants/outline_size = 10
+
+[node name="WaveLabel" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -141.0
+offset_top = 46.0
+offset_right = 39.0
+offset_bottom = 69.0
+grow_horizontal = 0
+theme_override_constants/outline_size = 10
+text = "Stage: 1"
+
+[node name="EnemyCountLabel" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -80.0
+offset_right = 200.0
+offset_bottom = -50.0
+theme_override_font_sizes/font_size = 24
+text = "Enemies: 0/0"
+vertical_alignment = 1

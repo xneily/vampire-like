@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://ddyl4gb4x04lo"]
+
+[ext_resource type="Script" uid="uid://ba8eiwcd20hbr" path="res://Level/main.gd" id="1_lcqch"]
+[ext_resource type="PackedScene" uid="uid://ci1ffmaoyygvs" path="res://Player stuff/PlayerScenes/player.tscn" id="2_tal32"]
+[ext_resource type="Script" uid="uid://da8al36vol6em" path="res://UIStuff/UIScripts/touch_input.gd" id="3_xgh2j"]
+[ext_resource type="PackedScene" uid="uid://b8of6f5nctglo" path="res://UIStuff/UIScenes/virtual_joystick.tscn" id="4_bk46v"]
+[ext_resource type="Script" uid="uid://begfxt68d25ib" path="res://Systems/EnemySpawner.gd" id="6_spawner"]
+[ext_resource type="Script" uid="uid://rh2ar8grbee6" path="res://Systems/GameManager.gd" id="7_manager"]
+[ext_resource type="PackedScene" uid="uid://dax8k7m6n5p4q" path="res://UI/GameUI.tscn" id="8_ui"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_lcqch")
+
+[node name="player" parent="." instance=ExtResource("2_tal32")]
+position = Vector2(365, 1077)
+
+[node name="TouchInput" type="CanvasLayer" parent="."]
+script = ExtResource("3_xgh2j")
+
+[node name="TouchArea" type="Control" parent="TouchInput"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VirtualJoystick" parent="TouchInput" instance=ExtResource("4_bk46v")]
+
+[node name="EnemySpawner" type="Node" parent="."]
+script = ExtResource("6_spawner")
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("7_manager")
+
+[node name="GameUI" parent="." instance=ExtResource("8_ui")]

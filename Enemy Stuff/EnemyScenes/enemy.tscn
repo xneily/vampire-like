@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3 uid="uid://dlf70wg1v3vui"]
+
+[ext_resource type="Script" uid="uid://8dgti1idl31b" path="res://Enemy Stuff/EnemyScripts/Base_Enemy.gd" id="1_gar5j"]
+[ext_resource type="Texture2D" uid="uid://bfq2aatf317t6" path="res://Assets/tile_0108.png" id="2_5vg48"]
+[ext_resource type="Script" uid="uid://bejx04capu3r5" path="res://Enemy Stuff/EnemyScripts/Enemy_Health.gd" id="2_luiv0"]
+[ext_resource type="Script" uid="uid://ddvsrc0cqdoej" path="res://Enemy Stuff/EnemyScripts/Enemy_Movement.gd" id="4_2cwbb"]
+[ext_resource type="Script" uid="uid://cpk0q63frntht" path="res://Enemy Stuff/EnemyScripts/Enemy_Combat.gd" id="5_uea1g"]
+[ext_resource type="Script" uid="uid://qpfrrwo2q6f3" path="res://Enemy Stuff/EnemyScripts/Enemy_AI.gd" id="6_5vg48"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_luiv0"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gar5j"]
+radius = 8.035297
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_gar5j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_5vg48")
+
+[node name="CharacterBody2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_luiv0")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+scale = Vector2(0.8800007, 0.8800007)
+shape = SubResource("CircleShape2D_gar5j")
+
+[node name="Components" type="Node" parent="."]
+
+[node name="Health" type="Node" parent="Components"]
+script = ExtResource("2_luiv0")
+
+[node name="Movement" type="Node" parent="Components"]
+script = ExtResource("4_2cwbb")
+move_speed = 20.0
+
+[node name="Combat" type="Node" parent="Components"]
+script = ExtResource("5_uea1g")
+
+[node name="AI" type="Node" parent="Components"]
+script = ExtResource("6_5vg48")
+detection_range = 3000.0
+chase_range = 3000.0

@@ -1,0 +1,54 @@
+[gd_scene load_steps=12 format=3 uid="uid://ddyl4gb4x04lo"]
+
+[ext_resource type="Script" uid="uid://ba8eiwcd20hbr" path="res://Level/main.gd" id="1_lcqch"]
+[ext_resource type="PackedScene" uid="uid://ci1ffmaoyygvs" path="res://Player stuff/PlayerScenes/player.tscn" id="2_tal32"]
+[ext_resource type="Script" uid="uid://da8al36vol6em" path="res://UIStuff/UIScripts/touch_input.gd" id="3_xgh2j"]
+[ext_resource type="PackedScene" uid="uid://b8of6f5nctglo" path="res://UIStuff/UIScenes/virtual_joystick.tscn" id="4_bk46v"]
+[ext_resource type="PackedScene" uid="uid://dax8k7m6n5p4q" path="res://UI/GameUI.tscn" id="8_ui"]
+[ext_resource type="PackedScene" uid="uid://c8x7lam2n3p4q" path="res://Camera/PlayerCamera.tscn" id="9_camera"]
+[ext_resource type="Script" uid="uid://b6wweyiw6yycf" path="res://Upgrades/UpgradeDatabase.gd" id="10_upgrade_db"]
+[ext_resource type="PackedScene" uid="uid://ekcy7ps3vudy" path="res://UI/LevelUpUI.tscn" id="11_level_up_ui"]
+[ext_resource type="Script" uid="uid://dle3k2sqgie7b" path="res://UI/DamageFeedback.gd" id="12_damage_feedback"]
+[ext_resource type="Script" uid="uid://dwbfeky0kpkat" path="res://Items/GemDropManager.gd" id="13_gem_manager"]
+[ext_resource type="Script" uid="uid://be1qj4jni38mf" path="res://Level/FloorManager.gd" id="14_floor_manager"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_lcqch")
+
+[node name="player" parent="." instance=ExtResource("2_tal32")]
+position = Vector2(365, 1077)
+
+[node name="TouchInput" type="CanvasLayer" parent="."]
+script = ExtResource("3_xgh2j")
+
+[node name="TouchArea" type="Control" parent="TouchInput"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VirtualJoystick" parent="TouchInput" instance=ExtResource("4_bk46v")]
+
+[node name="EnemySpawner" type="Node" parent="."]
+
+[node name="GameUI" parent="." instance=ExtResource("8_ui")]
+
+[node name="PlayerCamera" parent="." instance=ExtResource("9_camera")]
+zoom = Vector2(3, 3)
+process_callback = 0
+
+[node name="UpgradeDatabase" type="Node" parent="."]
+script = ExtResource("10_upgrade_db")
+
+[node name="LevelUpUI" parent="." instance=ExtResource("11_level_up_ui")]
+
+[node name="DamageFeedback" type="Node2D" parent="."]
+script = ExtResource("12_damage_feedback")
+
+[node name="GemDropManager" type="Node" parent="."]
+script = ExtResource("13_gem_manager")
+
+[node name="FloorManager" type="Node" parent="."]
+script = ExtResource("14_floor_manager")

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://djiukuqi4ra0c"]
+
+[ext_resource type="Script" uid="uid://mo7ix33vw6sv" path="res://Weapons/OrbitalSword.gd" id="1_orbital_sword"]
+[ext_resource type="Texture2D" uid="uid://dobtjxwdy1dl1" path="res://Assets/WeaponAssets/mediumsword.png" id="2_8tr0i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 34.6774
+
+[node name="OrbitalSword" type="Node2D"]
+script = ExtResource("1_orbital_sword")
+
+[node name="SwordSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(5, 5)
+texture = ExtResource("2_8tr0i")
+
+[node name="DamageArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+scale = Vector2(1.2400007, 1.2400007)
+shape = SubResource("CircleShape2D_1")
